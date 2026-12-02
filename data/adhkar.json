@@ -30,7 +30,8 @@
       "la-ilaha-illallah-10",
       "astaghfirullah-100",
       "subhanallah-wa-bihamdih-100",
-      "salawat-10"
+      "salawat-10",
+      "allahumma-audhu-an-ushrika"
     ],
     "evening": [
       "ayat-al-kursi",
@@ -55,7 +56,8 @@
       "la-ilaha-illallah-10",
       "astaghfirullah-100",
       "subhanallah-wa-bihamdih-100",
-      "salawat-10"
+      "salawat-10",
+      "allahumma-audhu-an-ushrika"
     ]
   },
   "adhkar": [
@@ -680,6 +682,22 @@
         "src": "https://raw.githubusercontent.com/husamalaql/morning-evening-adhkar/main/assets/audio/hamad/80.mp3",
         "label": "تسجيل الذكر – حمد الدريهم"
       }
+    },
+    {
+      "id": "allahumma-audhu-an-ushrika",
+      "title": "اللهم إني أعوذ بك أن أشرك بك",
+      "kind": "dua",
+      "count": 1,
+      "sections": [
+        "morning",
+        "evening"
+      ],
+      "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ شَيْئًا أَعْلَمُهُ، وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ.",
+      "explanation": "استعاذة بالله من الوقوع في الشرك الظاهر والخفي، وطلب مغفرته لما قد يقع فيه العبد من شرك لا يعلمه.",
+      "virtue": "دعاء جامع للتبرؤ من الشرك وطلب المغفرة، ويُذكر في باب الخوف من الشرك.",
+      "source": "رُوي من حديث أبي موسى الأشعري عند أحمد (19606) وابن أبي شيبة (10/337–338) بنحوه. وله روايات أخرى في الباب بأسانيد متفاوتة.",
+      "sourceUrl": "https://dorar.net/hadith",
+      "hadithGrade": "حسّن بعض أهل العلم إسناد طريق أبي موسى؛ أما رواية «كل يوم ثلاث مرات» ففي أسانيدها ضعف."
     }
   ]
 }
