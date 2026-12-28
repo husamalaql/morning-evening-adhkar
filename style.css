@@ -1754,19 +1754,19 @@ body::before {
   width: 40px;
   height: 40px;
 }
-.is-dhikr-page:not(.no-explanation) .dhikr-highlight {
+.is-dhikr-page .dhikr-dialog:not(.no-explanation) .dhikr-highlight {
   min-height: clamp(430px, 66svh, 680px);
   max-height: none;
   padding: clamp(28px, 5vw, 48px) clamp(18px, 4vw, 38px);
   overflow: visible;
 }
-.is-dhikr-page:not(.no-explanation) .dhikr-text {
+.is-dhikr-page .dhikr-dialog:not(.no-explanation) .dhikr-text {
   max-height: none;
   overflow: visible;
   font-size: clamp(44px, calc(6vw + 8px), 57px);
   line-height: 1.95;
 }
-.is-dhikr-page.no-explanation .dhikr-text {
+.is-dhikr-page .dhikr-dialog.no-explanation .dhikr-text {
   font-size: clamp(32px, 7vw, 48px);
 }
 @media (max-width: 520px) {
@@ -1776,15 +1776,15 @@ body::before {
   .is-dhikr-page .dhikr-dialog {
     padding: 52px 2px max(10px, env(safe-area-inset-bottom));
   }
-  .is-dhikr-page:not(.no-explanation) .dhikr-highlight {
+  .is-dhikr-page .dhikr-dialog:not(.no-explanation) .dhikr-highlight {
     min-height: clamp(430px, 66svh, 640px);
     padding: 26px 14px;
   }
-  .is-dhikr-page:not(.no-explanation) .dhikr-text {
+  .is-dhikr-page .dhikr-dialog:not(.no-explanation) .dhikr-text {
     font-size: clamp(48px, calc(10vw + 8px), 56px);
     line-height: 1.9;
   }
-  .is-dhikr-page.no-explanation .dhikr-text {
+  .is-dhikr-page .dhikr-dialog.no-explanation .dhikr-text {
     font-size: clamp(32px, 8vw, 42px);
     line-height: 1.95;
   }
