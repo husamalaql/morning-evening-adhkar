@@ -1815,3 +1815,28 @@ body::before {
     font-size: clamp(14px, 3.5vw, 18px);
   }
 }
+
+
+/* يتكيف مربع الذكر مع طول النص مع الحفاظ على مساحة قراءة مريحة. */
+.dhikr-dialog .dhikr-highlight,
+.is-dhikr-page .dhikr-dialog .dhikr-highlight {
+  height: auto !important;
+  min-height: 230px !important;
+  max-height: none !important;
+  padding: 12px 14px !important;
+  justify-content: center;
+}
+.dhikr-dialog .dhikr-highlight h3 {
+  margin-bottom: 8px;
+}
+.dhikr-dialog .dhikr-highlight .dhikr-text {
+  max-height: none !important;
+  overflow: visible !important;
+}
+@media (max-width: 520px) {
+  .dhikr-dialog .dhikr-highlight,
+  .is-dhikr-page .dhikr-dialog .dhikr-highlight {
+    min-height: 230px !important;
+    padding: 11px 9px !important;
+  }
+}
