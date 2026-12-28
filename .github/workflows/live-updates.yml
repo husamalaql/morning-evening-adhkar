@@ -16,6 +16,7 @@ on:
       - 'scripts/build.mjs'
       - '.github/workflows/live-updates.yml'
       - 'package.json'
+      - 'apk-update-manifest.json'
 
 permissions:
   contents: write
