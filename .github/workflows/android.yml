@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'native/**'
+      - 'assets/**'
       - 'capacitor.config.json'
       - 'src/main.js'
       - 'src/live-update.js'
