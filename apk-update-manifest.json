@@ -1,7 +1,7 @@
 {
-  "version": "1.3.48",
+  "version": "1.3.49",
   "required": true,
-  "notes": "فصل ملفات الصوت عن APK وحزم OTA، وتنزيل كل تسجيل عند الضغط على الاستماع مع حفظه للاستماع دون إنترنت.",
+  "notes": "تحديث أيقونة التطبيق وإصلاح اكتشاف إصدار APK الجديد من داخل التطبيق.",
   "apk": {
     "arm64-v8a": "https://github.com/husamalaql/morning-evening-adhkar/releases/download/v1.3.48/app-arm64-v8a-release.apk",
     "armeabi-v7a": "https://github.com/husamalaql/morning-evening-adhkar/releases/download/v1.3.48/app-armeabi-v7a-release.apk",
