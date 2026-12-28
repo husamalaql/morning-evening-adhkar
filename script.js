@@ -6,6 +6,8 @@
   const sectionButtons = document.querySelectorAll("[data-section]");
   const settingsButton = document.getElementById("settings-button");
   const backdrop = document.getElementById("dialog-backdrop");
+  const appShell = document.querySelector(".app-shell");
+  const dhikrDialog = backdrop.querySelector(".dhikr-dialog");
   const closeButton = document.getElementById("dialog-close");
   const listButton = document.getElementById("dhikr-list-button");
   const title = document.getElementById("dialog-title");
@@ -97,9 +99,27 @@
   }
   window.showAdhkarApkUpdatePrompt = showApkUpdatePrompt;
 
+  // عرض الإعدادات والتنبيهات كحوارات مستقلة فوق الصفحة الرئيسية.
   function openDialog() {
+    appShell.hidden = false;
+    backdrop.classList.remove("is-dhikr-page");
+    dhikrDialog.setAttribute("role", "dialog");
+    dhikrDialog.setAttribute("aria-modal", "true");
+    dhikrDialog.classList.remove("no-explanation");
+    dialogBody.classList.remove("no-explanation");
     backdrop.hidden = false;
     document.body.style.overflow = "hidden";
+    closeButton.focus();
+  }
+
+  // فتح الأذكار كصفحة كاملة بدلاً من نافذة منبثقة.
+  function openDhikrPage() {
+    backdrop.hidden = false;
+    backdrop.classList.add("is-dhikr-page");
+    appShell.hidden = true;
+    dhikrDialog.setAttribute("role", "region");
+    dhikrDialog.removeAttribute("aria-modal");
+    document.body.style.overflow = "";
     closeButton.focus();
   }
 
@@ -118,12 +138,21 @@
   function closeDialog() {
     stopAudio();
     backdrop.hidden = true;
+    backdrop.classList.remove("is-dhikr-page");
+    appShell.hidden = false;
+    dhikrDialog.setAttribute("role", "dialog");
+    dhikrDialog.setAttribute("aria-modal", "true");
+    dhikrDialog.classList.remove("no-explanation");
+    dialogBody.classList.remove("no-explanation");
     document.body.style.overflow = "";
   }
 
   function render() {
     const item = state.items[state.index];
     if (!item) return;
+    // عند إيقاف الشرح نستخدم تخطيط القراءة المكبّر والمتمركز.
+    dhikrDialog.classList.toggle("no-explanation", !state.explanationEnabled);
+    dialogBody.classList.toggle("no-explanation", !state.explanationEnabled);
     listButton.hidden = false;
     listButton.setAttribute("aria-label", "عرض قائمة الأذكار");
     listButton.title = "عرض قائمة الأذكار";
@@ -168,6 +197,8 @@
 
   function renderDhikrList() {
     stopAudio();
+    dhikrDialog.classList.remove("no-explanation");
+    dialogBody.classList.remove("no-explanation");
     listButton.hidden = false;
     listButton.setAttribute("aria-label", "العودة إلى الذكر");
     listButton.title = "العودة إلى الذكر";
@@ -396,7 +427,7 @@
     state.index = 0;
     state.explanationOpen = state.explanationEnabled;
     render();
-    openDialog();
+    openDhikrPage();
   }
 
   function updatePeriodSuggestion() {
