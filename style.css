@@ -1789,3 +1789,29 @@ body::before {
     line-height: 1.95;
   }
 }
+
+/* ضبط أحجام نص الذكر والتقدم والعداد في صفحة القراءة على جميع الشاشات. */
+.is-dhikr-page .dhikr-dialog:not(.no-explanation) .dhikr-text,
+.is-dhikr-page .dhikr-dialog.no-explanation .dhikr-text {
+  font-size: clamp(32px, 3.2vw, 44px);
+}
+
+.is-dhikr-page .dhikr-progress {
+  font-size: clamp(14px, 1.4vw, 18px);
+}
+
+.is-dhikr-page .dhikr-dialog .dhikr-actions .counter-button {
+  font-size: clamp(14px, 1.4vw, 18px);
+}
+
+@media (max-width: 520px) {
+  .is-dhikr-page .dhikr-dialog:not(.no-explanation) .dhikr-text,
+  .is-dhikr-page .dhikr-dialog.no-explanation .dhikr-text {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+
+  .is-dhikr-page .dhikr-progress,
+  .is-dhikr-page .dhikr-dialog .dhikr-actions .counter-button {
+    font-size: clamp(14px, 3.5vw, 18px);
+  }
+}
