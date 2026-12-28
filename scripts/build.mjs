@@ -28,7 +28,9 @@ for (const path of ['index.html', 'style.css', 'data', 'assets', 'islamic-patter
 
 await sharp(fileURLToPath(new URL('../assets/app-icon.svg', import.meta.url))).resize(1024, 1024).png({ palette: true, quality: 80, effort: 10 }).toFile(fileURLToPath(new URL('../assets/icon.png', import.meta.url)));
 
+const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 let html = await readFile(new URL('index.html', out), 'utf8');
+html = html.replace(/(<meta name="app-version" content=")[^"]+("\/>)/, '$1' + packageJson.version + '$2');
 html = html
   .replace(/\s*<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">/g, '')
   .replace(/\s*<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>/g, '')
