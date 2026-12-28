@@ -13,7 +13,7 @@
   const title = document.getElementById("dialog-title");
   const symbol = document.getElementById("dialog-symbol");
   const dialogBody = document.getElementById("dialog-body");
-  const state = { data: null, section: null, items: [], index: 0, count: 0, audioIndex: 0, audioSources: [], audioSourcesReady: false, audio: null, explanationOpen: false, explanationEnabled: localStorage.getItem("adhkar-explanation-enabled") !== "false", continueListening: true, notificationsEnabled: localStorage.getItem('adhkar-notifications-enabled') === 'true' };
+  const state = { data: null, section: null, items: [], index: 0, count: 0, listReturnCount: 0, restoreListCount: false, audioIndex: 0, audioSources: [], audioSourcesReady: false, audio: null, explanationOpen: false, explanationEnabled: localStorage.getItem("adhkar-explanation-enabled") !== "false", continueListening: true, notificationsEnabled: localStorage.getItem('adhkar-notifications-enabled') === 'true' };
 
   const toArabicNumber = (value) => String(value).replace(/\d/g, digit => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
   const formatRepeatCount = (value) => value === 2 ? "مرتان" : value === 1 ? "مرة" : `${toArabicNumber(value)} مرات`;
@@ -157,7 +157,8 @@
     listButton.setAttribute("aria-label", "عرض قائمة الأذكار");
     listButton.title = "عرض قائمة الأذكار";
     stopAudio();
-    state.count = item.count > 1 ? 1 : 0;
+    state.count = state.restoreListCount ? state.listReturnCount : (item.count > 1 ? 1 : 0);
+    state.restoreListCount = false;
     title.textContent = state.section === "morning" ? "أذكار الصباح" : "أذكار المساء";
     symbol.className = "dialog-symbol";
     symbol.textContent = state.section === "morning" ? "☀" : "☾";
@@ -196,6 +197,7 @@
   }
 
   function renderDhikrList() {
+    state.listReturnCount = state.count;
     stopAudio();
     dhikrDialog.classList.remove("no-explanation");
     dialogBody.classList.remove("no-explanation");
@@ -226,6 +228,7 @@
       button.addEventListener("click", () => {
         state.index = Number(button.dataset.dhikrIndex);
         state.explanationOpen = state.explanationEnabled;
+        state.restoreListCount = false;
         render();
         dialogBody.scrollTop = 0;
       });
@@ -671,11 +674,20 @@
       }
     }
   }
+  function returnToCurrentDhikr() {
+    state.restoreListCount = true;
+    render();
+    dialogBody.scrollTop = 0;
+  }
+
   listButton.addEventListener("click", () => {
-    if (listButton.getAttribute("aria-label") === "العودة إلى الذكر") render();
+    if (listButton.getAttribute("aria-label") === "العودة إلى الذكر") returnToCurrentDhikr();
     else renderDhikrList();
   });
-    closeButton.addEventListener("click", closeDialog);
+  closeButton.addEventListener("click", () => {
+    if (listButton.getAttribute("aria-label") === "العودة إلى الذكر") returnToCurrentDhikr();
+    else closeDialog();
+  });
   backdrop.addEventListener("click", event => { if (event.target === backdrop) closeDialog(); });
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
@@ -686,7 +698,10 @@
       delete window.updateAdhkarApkDownloadProgress;
       return;
     }
-    if (!backdrop.hidden) closeDialog();
+    if (!backdrop.hidden) {
+      if (listButton.getAttribute("aria-label") === "العودة إلى الذكر") returnToCurrentDhikr();
+      else closeDialog();
+    }
   });
 
   updatePeriodSuggestion();
