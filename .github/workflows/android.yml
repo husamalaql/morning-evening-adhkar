@@ -7,6 +7,8 @@ on:
     paths:
       - 'native/**'
       - 'assets/**'
+      - 'package.json'
+      - '.github/workflows/android.yml'
       - 'capacitor.config.json'
       - 'src/main.js'
       - 'src/live-update.js'
