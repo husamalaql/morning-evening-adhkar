@@ -289,7 +289,16 @@
     }
   }
 
+  // يطلب من مكوّن Android تشغيل استجابة اللمس وفق إعدادات النظام.
+  function playInteractionFeedback() {
+    const feedback = window.Capacitor?.Plugins?.InteractionFeedback;
+    if (typeof feedback?.tap === "function") {
+      void feedback.tap().catch(error => console.warn("تعذر تشغيل استجابة اللمس:", error));
+    }
+  }
+
   function handleCounter() {
+    playInteractionFeedback();
     const item = state.items[state.index];
     if (item.count <= 1 || state.count >= item.count) {
       nextItem();
