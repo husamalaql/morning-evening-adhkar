@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - 'native/**'
+      - 'script.js'
+      - 'data/**'
       - 'assets/**'
       - 'package.json'
       - '.github/workflows/android.yml'
@@ -53,6 +55,7 @@ jobs:
           JAVA_DIR="android/app/src/main/java/com/husamalaql/adhkar"
           mkdir -p "$JAVA_DIR" android/app/src/main/res/xml
           cp native/android/ApkInstallerPlugin.java "$JAVA_DIR/ApkInstallerPlugin.java"
+          cp native/android/InteractionFeedbackPlugin.java "$JAVA_DIR/InteractionFeedbackPlugin.java"
           cp native/android/file_paths.xml android/app/src/main/res/xml/file_paths.xml
           python3 - <<'PY'
           from pathlib import Path
@@ -60,9 +63,13 @@ jobs:
 
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           content = manifest.read_text()
-          permission = '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
-          if permission not in content:
-              content = content.replace("<application", permission + "\n    <application", 1)
+          permissions = [
+              '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />',
+              '    <uses-permission android:name="android.permission.VIBRATE" />',
+          ]
+          for permission in permissions:
+              if permission not in content:
+                  content = content.replace("<application", permission + "\n    <application", 1)
           provider = """    <provider
                       android:name="androidx.core.content.FileProvider"
                       android:authorities="${applicationId}.fileprovider"
@@ -81,7 +88,7 @@ jobs:
           if "ApkInstallerPlugin" not in source:
               source = source.replace(
                   "import com.getcapacitor.BridgeActivity;",
-                  "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;\nimport com.husamalaql.adhkar.ApkInstallerPlugin;"
+                  "import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;\nimport com.husamalaql.adhkar.ApkInstallerPlugin;\nimport com.husamalaql.adhkar.InteractionFeedbackPlugin;"
               )
               empty_class = re.search(r"public\s+class\s+MainActivity\s+extends\s+BridgeActivity\s*\{\s*\}", source)
               if empty_class:
@@ -89,6 +96,7 @@ jobs:
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(ApkInstallerPlugin.class);
+              registerPlugin(InteractionFeedbackPlugin.class);
                   super.onCreate(savedInstanceState);
               }
           }"""
